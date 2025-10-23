@@ -1,0 +1,4 @@
+/* Transición suave para el sidebar */
+    .sidebar {
+      transition: transform 0.3s ease-in-out;
+    }

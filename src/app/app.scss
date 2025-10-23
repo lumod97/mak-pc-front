@@ -1,3 +1,34 @@
-:host {
-      display: block;
-    }
+/* * NOTA: La mayoría del estilo es manejado por clases de Tailwind CSS en el template.
+
+Este archivo SCSS solo incluye estilos estructurales y de transición.
+*/
+
+/* Estilos Globales para el body/root (generalmente irían en styles.scss) */
+:root {
+font-family: 'Inter', sans-serif;
+}
+
+/* Estilos de transición para el Sidebar */
+.sidebar {
+transition: transform 0.3s ease-in-out;
+}
+
+/* Estilos para el Overlay oscuro */
+.overlay {
+z-index: 30;
+}
+
+/* * El selector :host ya no es necesario aquí para el footer,
+
+ya que está incluido directamente en el template principal.
+
+Si el footer fuera un componente separado:
+
+:host ::ng-deep app-footer-shared {
+
+display: block;
+
+width: 100%;
+
+}
+*/

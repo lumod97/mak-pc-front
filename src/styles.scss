@@ -1,1 +1,24 @@
 @use "tailwindcss";
+
+/* * NOTA: La mayoría del estilo es manejado por clases de Tailwind CSS en el template.
+     * Solo incluimos CSS puro para configuraciones específicas.
+     */
+    :root {
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .app-container {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Transición suave para el sidebar */
+    .sidebar {
+      transition: transform 0.3s ease-in-out;
+    }
+
+    /* Z-index para asegurar que el overlay esté debajo del sidebar pero encima del main */
+    .overlay {
+        z-index: 30;
+    }

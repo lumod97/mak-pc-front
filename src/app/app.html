@@ -1,16 +1,22 @@
-    <div class="flex flex-col min-h-screen font-sans bg-gray-50">
-      <app-header-shared-component class="sticky top-0 z-50 shadow-md"></app-header-shared-component>
-      <main class="flex-grow grid grid-cols-1 lg:grid-cols-[280px_1fr]">
+<!-- Contenedor principal con flex para un layout de altura completa -->
+<div class="min-h-screen flex flex-col bg-gray-100 font-inter">
+  <app-header-shared-component></app-header-shared-component>
 
-        <aside class="hidden lg:block bg-white shadow-lg border-r border-gray-200">
-          <app-sidebar-shared-component></app-sidebar-shared-component>
-        </aside>
+  <div class="flex flex-1 overflow-hidden">
+    @if (isMobile() && isSidebarOpen()) {
+    <div
+      (click)="closeSidebar()"
+      class="overlay fixed inset-0 bg-black opacity-50 z-30 transition-opacity duration-300 lg:hidden"
+    ></div>
+    }
 
-        <section class="p-4 md:p-6 overflow-y-auto">
-          <router-outlet></router-outlet>
-        </section>
+    <app-sidebar-shared-component
+      [isSidebarOpen]="isSidebarOpen()"
+      [isMobile]="isMobile()"
+      (closeSidebarEvent)="closeSidebar()"
+    ></app-sidebar-shared-component>
+    
+  </div>
 
-      </main>
-
-      <app-footer-shared-component class="shadow-t border-t border-gray-200"></app-footer-shared-component>
-    </div>
+  <app-footer-shared-component></app-footer-shared-component>
+</div>

@@ -1,7 +1,29 @@
-<div class="bg-indigo-700 text-white p-4 flex justify-between items-center">
-      <h1 class="text-xl font-bold">Logo App</h1>
-      <nav class="space-x-4">
-        <a routerLink="/" class="hover:text-indigo-200">Inicio</a>
-        <a routerLink="/admin" class="hover:text-indigo-200">Admin</a>
-      </nav>
+<header class="sticky top-0 z-40 bg-white shadow-md">
+    <div class="flex items-center justify-between p-4 h-16 max-w-full mx-auto">
+        
+        <div class="flex items-center">
+            <button (click)="toggleSidebar.emit()"
+                    class="p-2 mr-4 text-gray-600 rounded-lg hover:bg-gray-100 lg:hidden focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-150">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+            
+            <div class="text-2xl font-extrabold text-blue-600 tracking-wider">
+                <span class="hidden sm:inline">MAK-PC</span>
+                <span class="inline sm:hidden">MAK-PC</span>
+            </div>
+        </div>
+        
+        <nav class="flex items-center space-x-4">
+            <button class="text-gray-500 hover:text-blue-600 p-2 rounded-full transition duration-150">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405C18.67 14.73 19 13.905 19 13v-3a6 6 0 00-12 0v3c0 .905.33 1.73.405 2.595L4 17h5m6 0v1a3 3 0 01-6 0v-1m6 0a3 3 0 01-6 0"></path></svg>
+            </button>
+            
+            <div class="relative group">
+                <button class="flex items-center space-x-2 p-2 rounded-full hover:bg-gray-100 transition duration-150">
+                    <div class="w-8 h-8 rounded-full bg-blue-200 flex items-center justify-center text-blue-600 font-bold text-sm">JS</div>
+                    <span class="text-sm font-medium text-gray-700 hidden md:inline">Usuario</span>
+                </button>
+            </div>
+        </nav>
     </div>
+</header>
